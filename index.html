@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Prompt Engineering Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8 space-y-8">
+        <header class="text-center">
+            <h1 class="text-3xl font-bold text-gray-800">Advanced Prompt Engineering Tool</h1>
+            <p class="mt-2 text-gray-600">Configure your prompt and get a powerful, best-practice output.</p>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+                <label for="task" class="block text-gray-700 font-medium">Task / Core Instruction</label>
+                <textarea id="task" rows="4"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="e.g., Explain the concept of quantum computing"></textarea>
+            </div>
+            <div class="space-y-4">
+                <label for="context" class="block text-gray-700 font-medium">Context (Optional)</label>
+                <textarea id="context" rows="4"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="e.g., You are a physics professor. The topic is for a high school science fair."></textarea>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="space-y-2">
+                <label for="format" class="block text-gray-700 font-medium">Format</label>
+                <select id="format"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200">
+                    <option value="text">Plain Text</option>
+                    <option value="bullet points">Bulleted List</option>
+                    <option value="markdown">Markdown</option>
+                    <option value="json">JSON</option>
+                    <option value="table">Table</option>
+                </select>
+            </div>
+            <div class="space-y-2">
+                <label for="tone" class="block text-gray-700 font-medium">Tone</label>
+                <select id="tone"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200">
+                    <option value="professional">Professional</option>
+                    <option value="friendly">Friendly</option>
+                    <option value="formal">Formal</option>
+                    <option value="humorous">Humorous</option>
+                </select>
+            </div>
+            <div class="space-y-2">
+                <label for="persona" class="block text-gray-700 font-medium">Persona (Optional)</label>
+                <input id="persona" type="text"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="e.g., A financial advisor">
+            </div>
+            <div class="space-y-2">
+                <label for="audience" class="block text-gray-700 font-medium">Target Audience (Optional)</label>
+                <input id="audience" type="text"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="e.g., Senior executives">
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+                <label for="examples" class="block text-gray-700 font-medium">Examples (Optional)</label>
+                <textarea id="examples" rows="4"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="Provide examples of the desired output to guide the model. Example 1: [Input] -> [Output]"></textarea>
+            </div>
+            <div class="space-y-4">
+                <label for="constraints" class="block text-gray-700 font-medium">Additional Constraints
+                    (Optional)</label>
+                <textarea id="constraints" rows="4"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="e.g., Avoid jargon. The summary must be under 150 words."></textarea>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-2">
+                <label for="length" class="block text-gray-700 font-medium">Desired Length (Optional)</label>
+                <input id="length" type="text"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="e.g., 500 words or 2 paragraphs">
+            </div>
+            <div class="space-y-2">
+                <label for="delimiter" class="block text-gray-700 font-medium">Delimiter (Optional)</label>
+                <input id="delimiter" type="text"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    value="---">
+            </div>
+            <div class="space-y-2">
+                <label class="block text-gray-700 font-medium">Advanced Options</label>
+                <div class="flex items-center space-x-4">
+                    <label class="inline-flex items-center cursor-pointer">
+                        <input id="step-by-step" type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded">
+                        <span class="ml-2 text-gray-700">Step-by-step</span>
+                    </label>
+                    <label class="inline-flex items-center cursor-pointer">
+                        <input id="critique" type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded">
+                        <span class="ml-2 text-gray-700">Critique Output</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <button id="generateBtn"
+                class="w-full sm:w-auto bg-blue-600 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:bg-blue-700 transition duration-200">
+                Generate Prompt
+            </button>
+            <button id="copyBtn"
+                class="w-full sm:w-auto bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-xl shadow-lg hover:bg-gray-300 transition duration-200"
+                disabled>
+                Copy Prompt
+            </button>
+        </div>
+
+        <section class="space-y-4">
+            <label class="block text-gray-700 font-medium">Generated Prompt</label>
+            <div id="promptOutput"
+                class="min-h-[150px] bg-gray-50 border border-gray-300 rounded-lg p-6 whitespace-pre-wrap font-mono text-sm text-gray-800">
+                <span class="text-gray-400">Your generated prompt will appear here...</span>
+            </div>
+        </section>
+
+        <!-- Message box for user feedback -->
+        <div id="messageBox"
+            class="fixed inset-x-0 bottom-4 flex justify-center z-50 transition-transform duration-300 transform translate-y-full opacity-0">
+            <div class="bg-gray-800 text-white px-6 py-3 rounded-xl shadow-xl">
+                <span>Prompt copied to clipboard!</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const taskInput = document.getElementById('task');
+        const contextInput = document.getElementById('context');
+        const formatSelect = document.getElementById('format');
+        const toneSelect = document.getElementById('tone');
+        const personaInput = document.getElementById('persona');
+        const audienceInput = document.getElementById('audience');
+        const examplesInput = document.getElementById('examples');
+        const constraintsInput = document.getElementById('constraints');
+        const lengthInput = document.getElementById('length');
+        const delimiterInput = document.getElementById('delimiter');
+        const stepByStepCheckbox = document.getElementById('step-by-step');
+        const critiqueCheckbox = document.getElementById('critique');
+        const generateBtn = document.getElementById('generateBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const promptOutput = document.getElementById('promptOutput');
+        const messageBox = document.getElementById('messageBox');
+
+        generateBtn.addEventListener('click', generatePrompt);
+        copyBtn.addEventListener('click', copyPrompt);
+
+        function generatePrompt() {
+            let promptParts = [];
+            const delimiter = delimiterInput.value || "---";
+
+            // 1. Role and Audience
+            if (personaInput.value || audienceInput.value) {
+                let rolePart = "You are a large language model.";
+                if (personaInput.value) {
+                    rolePart = `You are a ${personaInput.value}.`;
+                }
+                if (audienceInput.value) {
+                    rolePart += ` The target audience is: ${audienceInput.value}.`;
+                }
+                promptParts.push(`### Role & Audience\n\n${rolePart}`);
+            }
+
+            // 2. Core Instruction
+            const task = taskInput.value.trim();
+            if (!task) {
+                promptOutput.textContent = "Please enter a core task or instruction.";
+                copyBtn.disabled = true;
+                return;
+            }
+            promptParts.push(`### Core Instruction\n\n${task}`);
+
+            // 3. Context
+            if (contextInput.value) {
+                promptParts.push(`### Context\n\n${contextInput.value}`);
+            }
+
+            // 4. Examples (Few-shot prompting)
+            if (examplesInput.value) {
+                promptParts.push(`### Examples\n\n${examplesInput.value}`);
+            }
+
+            // 5. Constraints
+            let constraintsText = "";
+            if (lengthInput.value) {
+                constraintsText += `The output must be approximately ${lengthInput.value}. `;
+            }
+            if (constraintsInput.value) {
+                constraintsText += `\nAdditional Constraints: ${constraintsInput.value}`;
+            }
+
+            const tone = toneSelect.value;
+            const format = formatSelect.value;
+            constraintsText += `\nThe response should be ${tone} in tone and formatted as a ${format}.`;
+            promptParts.push(`### Constraints & Formatting\n\n${constraintsText}`);
+
+            // 6. Advanced Instructions (Chain-of-Thought & Critique)
+            if (stepByStepCheckbox.checked || critiqueCheckbox.checked) {
+                let advancedInstructions = "";
+                if (stepByStepCheckbox.checked) {
+                    advancedInstructions += `To ensure accuracy, think through the problem step by step before providing the final output.`;
+                }
+                if (critiqueCheckbox.checked) {
+                    if (advancedInstructions) advancedInstructions += "\n\n";
+                    advancedInstructions += `After generating your response, critically evaluate your own output and briefly explain its strengths and weaknesses. Then, provide the final, refined version.`;
+                }
+                promptParts.push(`### Advanced Instructions\n\n${advancedInstructions}`);
+            }
+
+            const finalPrompt = promptParts.join(`\n\n${delimiter}\n\n`);
+            promptOutput.textContent = finalPrompt;
+            copyBtn.disabled = false;
+        }
+
+        function copyPrompt() {
+            const textToCopy = promptOutput.textContent;
+
+            // Fallback for older browsers
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            // Show confirmation message
+            messageBox.classList.remove('translate-y-full', 'opacity-0');
+            messageBox.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                messageBox.classList.remove('translate-y-0', 'opacity-100');
+                messageBox.classList.add('translate-y-full', 'opacity-0');
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>
